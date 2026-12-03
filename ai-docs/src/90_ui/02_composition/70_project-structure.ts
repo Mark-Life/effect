@@ -1,8 +1,7 @@
 /**
  * @title Organizing an Effect UI app
  *
- * Folder layout, `#domain`, `#services` and `#queries` imports, and where
- * Commands and Layers live.
+ * Folder layout, subpath imports, and where Commands and Layers live.
  */
 import { Effect, Layer } from "effect"
 import { FetchHttpClient } from "effect/http"
@@ -32,18 +31,16 @@ import { AppRoute } from "../fixtures/routes.ts"
 //
 //   domain ← services ← queries ← components, features ← pages
 //
-// `domain` imports only packages and other `domain` files. `services` import
-// `domain`, and `queries` import `domain` and `services`. Features import
-// `domain`, `services`, `queries` and `kit`. Pages import features, shared
-// components, services and queries, and nothing imports a page except
-// `App.ts`. A second feature is a sibling of `notes/`, with its types in
-// `domain/` and its services in `services/`; a feature folder never has its
-// own `services/`. `services/` and `queries/` start flat and can grow
-// feature subfolders.
+// Each folder imports only the folders to its left, and components and
+// features also import `kit`. Nothing imports a page except `App.ts`. A
+// second feature is a sibling of `notes/`, with its types in `domain/` and
+// its services in `services/`; a feature folder never has its own
+// `services/`. `services/` and `queries/` start flat and can grow feature
+// subfolders.
 //
-// Outside `domain`, `services` and `queries`, import them through subpath
-// imports declared once in the app's package.json (as `ai-docs/package.json`
-// does):
+// From other folders, import `domain`, `services` and `queries` through
+// subpath imports declared once in the app's package.json (as
+// `ai-docs/package.json` does):
 //
 //   "imports": {
 //     "#components/*": "./src/components/*.ts",
