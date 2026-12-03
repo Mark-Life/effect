@@ -1,6 +1,6 @@
+import { Note, NoteLoadError, NoteNotFound, NotesTag } from "#domain/Note"
 import { Effect, Schema } from "effect"
 import { Query } from "effect/ui"
-import { Note, NoteLoadError, NoteNotFound, NotesTag } from "../domain/Note.ts"
 import { Notes } from "../services/Notes.ts"
 
 // Queries cache one entry per args; `toLayer` captures `Notes` at Layer build.

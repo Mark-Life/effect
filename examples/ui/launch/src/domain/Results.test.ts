@@ -11,7 +11,7 @@ import {
 describe("benchmark results", () => {
   it("are the figures the article quotes", () => {
     const article = readFileSync(
-      new URL("../../article.md", import.meta.url),
+      new URL("../article.md", import.meta.url),
       "utf8"
     )
     const paragraph = article.split("\n").find((line) =>

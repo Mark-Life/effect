@@ -4,9 +4,9 @@
  * Bind tab editors to the component so each keeps its draft while another
  * tab is shown, and end an editor when its tab closes.
  */
+import { Note } from "#domain/Note"
 import { NoteActivity } from "#notes/components/NoteActivity"
 import { NoteEditor } from "#notes/components/NoteEditor"
-import { Note } from "#notes/domain/Note"
 import { Schema } from "effect"
 import { Component, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

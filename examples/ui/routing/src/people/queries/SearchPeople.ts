@@ -1,6 +1,6 @@
+import { Person, searchPeople } from "#domain/Person"
 import { Duration, Effect, Schema } from "effect"
 import { Query } from "effect/ui"
-import { Person, searchPeople } from "../domain/Person.ts"
 
 const SEARCH_LATENCY = Duration.millis(300)
 

@@ -1,7 +1,7 @@
+import { type Domain, type DomainSearch, searchSample, SearchUnavailable } from "#domain/Domain"
 import { Context, Effect, Layer } from "effect"
 import { HttpApiClient } from "effect/http-api"
 import { DomainsApi } from "../api/DomainsApi.ts"
-import { type Domain, type DomainSearch, searchSample, SearchUnavailable } from "../domain/Domain.ts"
 
 export class Domains extends Context.Service<Domains, {
   search(

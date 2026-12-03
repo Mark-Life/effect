@@ -6,8 +6,8 @@ import { Router } from "effect/ui"
 import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
 import { Locator, TestHost } from "effect/ui/testing"
 import { App, appProps } from "./App.ts"
-import type { Session } from "./auth/domain/Session.ts"
 import { SessionStore } from "./auth/services/SessionStore.ts"
+import type { Session } from "./domain/Session.ts"
 import { AppRoute } from "./routes.ts"
 
 const alice: Session = {

@@ -1,7 +1,7 @@
+import * as Preview from "#domain/Preview"
+import { type Snippet, textOf } from "#domain/Snippet"
 import type { View } from "effect/ui"
 import type { Html, Markdown } from "effect/ui/html"
-import * as Preview from "../domain/Preview.ts"
-import { type Snippet, textOf } from "../domain/Snippet.ts"
 import { caption } from "./Classes.ts"
 import { Code } from "./Code.ts"
 

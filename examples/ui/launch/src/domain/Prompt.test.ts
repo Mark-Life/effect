@@ -5,7 +5,7 @@ import { Frontmatter, Islands } from "./Island.ts"
 import { fromDocument } from "./Prompt.ts"
 
 const { document } = MarkdownParser.parseMarkdownWithFrontmatter(
-  readFileSync(new URL("../../article.md", import.meta.url), "utf8"),
+  readFileSync(new URL("../article.md", import.meta.url), "utf8"),
   { islands: Islands, frontmatter: Frontmatter }
 )
 

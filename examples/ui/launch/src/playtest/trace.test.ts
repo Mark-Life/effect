@@ -1,9 +1,4 @@
-import {
-  all,
-  declaration,
-  test,
-  withImports
-} from "#shared/domain/Excerpt"
+import { all, declaration, test, withImports } from "#domain/Excerpt"
 import { assert, describe, it } from "@effect/vitest"
 import { Effect } from "effect"
 import { readFileSync } from "node:fs"

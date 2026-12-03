@@ -4,8 +4,8 @@
  * Drive `update` with messages and resolve Commands by hand, with no runtime
  * or view.
  */
+import type { Note } from "#domain/Note"
 import { NoteEditor, NoteEditorEvents, NoteEditorMessage, SaveNote } from "#notes/components/NoteEditor"
-import type { Note } from "#notes/domain/Note"
 import { assert, describe, it } from "@effect/vitest"
 import { Effect } from "effect"
 import { Story } from "effect/ui/testing"

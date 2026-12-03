@@ -1,5 +1,5 @@
+import type { Module } from "#domain/KitModules"
 import { Icon } from "#shared/components/Icon"
-import type { Module } from "#shared/domain/KitModules"
 import { DateTime, Effect, Redacted, Schema, Stream } from "effect"
 import {
   Component,

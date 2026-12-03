@@ -1,6 +1,6 @@
+import { Session } from "#domain/Session"
 import { Context, Effect, Layer, type Option, type Schema } from "effect"
 import { KeyValueStore } from "effect/persistence"
-import { Session } from "../domain/Session.ts"
 
 const SESSION_STORAGE_KEY = "auth_session"
 

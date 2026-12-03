@@ -6,6 +6,15 @@ import source, { frontmatter } from "./article.md"
 import { Page } from "./counter/effect/Page.ts"
 import { Architecture } from "./diagram/Architecture.ts"
 import { Diagram } from "./diagram/Diagram.ts"
+import {
+  type Feature,
+  fromItem,
+  type Layout
+} from "./domain/Feature.ts"
+import { byline, Frontmatter, Islands } from "./domain/Island.ts"
+import * as Prompt from "./domain/Prompt.ts"
+import { fromDocument, fromHeading } from "./domain/Section.ts"
+import { Snippets } from "./domain/Snippet.ts"
 import { Nav } from "./nav/Nav.ts"
 import { AllResults, PerformanceChart } from "./performance/Chart.ts"
 import { PlayTest } from "./playtest/PlayTest.ts"
@@ -17,19 +26,6 @@ import { Icon } from "./shared/components/Icon.ts"
 import { LauncherPointer } from "./shared/components/LauncherPointer.ts"
 import { Listing, previewOf } from "./shared/components/Listing.ts"
 import { Permalink } from "./shared/components/Permalink.ts"
-import {
-  type Feature,
-  fromItem,
-  type Layout
-} from "./shared/domain/Feature.ts"
-import {
-  byline,
-  Frontmatter,
-  Islands
-} from "./shared/domain/Island.ts"
-import * as Prompt from "./shared/domain/Prompt.ts"
-import { fromDocument, fromHeading } from "./shared/domain/Section.ts"
-import { Snippets } from "./shared/domain/Snippet.ts"
 import { Kit } from "./showcase/Kit.ts"
 
 const article = Markdown.decodeDocument(source)

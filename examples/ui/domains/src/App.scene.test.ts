@@ -5,8 +5,8 @@ import { HtmlCommand } from "effect/ui/html"
 import { HtmlLocator, HtmlScene } from "effect/ui/html/testing"
 import { Locator } from "effect/ui/testing"
 import { AppNoDeps, RetrySearch } from "./App.ts"
-import { searchSample, SearchUnavailable } from "./domains/domain/Domain.ts"
-import { catalogRange, rangeOfPage, topRange } from "./domains/domain/Listing.ts"
+import { searchSample, SearchUnavailable } from "./domain/Domain.ts"
+import { catalogRange, rangeOfPage, topRange } from "./domain/Listing.ts"
 import { AppRoute } from "./routes.ts"
 
 const search = (q?: string) => AppRoute.Search({ search: q === undefined ? {} : { q } })

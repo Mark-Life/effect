@@ -1,5 +1,5 @@
+import type { Name, Scenario } from "#domain/scenarios"
 import { Icon } from "#shared/components/Icon"
-import type { Name, Scenario } from "#shared/domain/scenarios"
 import type { Html } from "effect/ui/html"
 import { Button, RadioGroup } from "effect/ui/kit"
 

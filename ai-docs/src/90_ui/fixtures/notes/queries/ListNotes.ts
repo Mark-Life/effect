@@ -1,6 +1,6 @@
+import { Note, NotesTag } from "#domain/Note"
 import { Effect, Schema } from "effect"
 import { Query } from "effect/ui"
-import { Note, NotesTag } from "../domain/Note.ts"
 import { Notes } from "../services/Notes.ts"
 
 // Omit `args` for no arguments and `error` when infallible.

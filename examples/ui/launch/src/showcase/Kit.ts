@@ -1,4 +1,4 @@
-import { type Module, modules } from "#shared/domain/KitModules"
+import { type Module, modules } from "#domain/KitModules"
 import { Effect, Schema, Stream } from "effect"
 import { Command, Subscription, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

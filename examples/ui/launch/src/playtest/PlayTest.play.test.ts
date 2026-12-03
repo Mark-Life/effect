@@ -1,10 +1,5 @@
-import {
-  all,
-  declaration,
-  test,
-  withImports
-} from "#shared/domain/Excerpt"
-import { before } from "#shared/domain/Fold"
+import { all, declaration, test, withImports } from "#domain/Excerpt"
+import { before } from "#domain/Fold"
 import { it } from "@effect/vitest"
 import { Effect } from "effect"
 import { TestClock } from "effect/testing"

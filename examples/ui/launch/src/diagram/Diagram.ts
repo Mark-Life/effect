@@ -1,12 +1,12 @@
-import { srOnly } from "#shared/components/Classes"
-import { Scrubber } from "#shared/components/Scrubber"
 import {
   Name,
   ScenarioName,
   scenarios,
   type Side,
   type Step
-} from "#shared/domain/scenarios"
+} from "#domain/scenarios"
+import { srOnly } from "#shared/components/Classes"
+import { Scrubber } from "#shared/components/Scrubber"
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"

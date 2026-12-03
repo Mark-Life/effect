@@ -3,8 +3,8 @@
  *
  * Test parts with `Story.parts`, and a headless component's wrapper in a Play.
  */
+import type { Note } from "#domain/Note"
 import { NoteLinkPickerEvents, NoteLinkPickerNoDeps } from "#notes/components/NoteLinkPicker"
-import type { Note } from "#notes/domain/Note"
 import { ListNotes } from "#notes/queries/ListNotes"
 import { Listbox } from "#shared/kit/Listbox"
 import { assert, describe, it, layer } from "@effect/vitest"

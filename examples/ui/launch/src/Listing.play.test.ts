@@ -4,8 +4,8 @@ import { Html } from "effect/ui/html"
 import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
 import { Locator, TestHost } from "effect/ui/testing"
 import { Page } from "./counter/effect/Page.ts"
+import type { Snippet } from "./domain/Snippet.ts"
 import { Listing } from "./shared/components/Listing.ts"
-import type { Snippet } from "./shared/domain/Snippet.ts"
 
 const snippet = (name: string): Snippet => ({
   id: `counter/${name}`,

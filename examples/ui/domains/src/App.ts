@@ -4,7 +4,7 @@ import { Command, Component, Head, Router, UiSchema, UiStruct } from "effect/ui"
 import { Html, HtmlCommand, HtmlHead } from "effect/ui/html"
 import { Dialog, Select, type SelectItem, VirtualList } from "effect/ui/kit"
 import { bootstrapConfig } from "./bootstrap.ts"
-import { AvailableDomain, type Domain, type DomainName, domainTlds } from "./domains/domain/Domain.ts"
+import { AvailableDomain, type Domain, type DomainName, domainTlds } from "./domain/Domain.ts"
 import {
   AvailabilityFilter,
   catalogRange,
@@ -21,7 +21,7 @@ import {
   TldFilter,
   TOP_RESULT_COUNT,
   topRange
-} from "./domains/domain/Listing.ts"
+} from "./domain/Listing.ts"
 import { SearchDomains } from "./domains/queries/SearchDomains.ts"
 import { failedSearchMessage, invalidQueryMessage, searchState } from "./domains/search.ts"
 import { NotFoundPage } from "./pages/NotFoundPage.ts"

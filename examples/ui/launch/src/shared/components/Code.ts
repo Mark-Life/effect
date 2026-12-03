@@ -1,9 +1,9 @@
+import type { Preview } from "#domain/Preview"
+import { type Fold, Snippet, type Token } from "#domain/Snippet"
 import { Schema } from "effect"
 import { Component, UiSchema, type View } from "effect/ui"
 import { Html, HtmlCommand } from "effect/ui/html"
 import { Collapsible } from "effect/ui/kit"
-import type { Preview } from "../domain/Preview.ts"
-import { type Fold, Snippet, type Token } from "../domain/Snippet.ts"
 
 const Line = <M>(
   h: Html.H<M>,

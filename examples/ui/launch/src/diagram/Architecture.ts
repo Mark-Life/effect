@@ -1,5 +1,5 @@
+import { architectureDescription } from "#domain/scenarios"
 import { srOnly } from "#shared/components/Classes"
-import { architectureDescription } from "#shared/domain/scenarios"
 import type { View } from "effect/ui"
 import type { Html } from "effect/ui/html"
 import { panel } from "./controls.ts"

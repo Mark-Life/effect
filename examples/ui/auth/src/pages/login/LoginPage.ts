@@ -1,4 +1,4 @@
-import { Session } from "#auth/domain/Session"
+import { Session } from "#domain/Session"
 import { LoggedOutRoute } from "#routes"
 import { Duration, Effect, Option, Redacted, Schema } from "effect"
 import { Command, Component, UiSchema, Validation } from "effect/ui"

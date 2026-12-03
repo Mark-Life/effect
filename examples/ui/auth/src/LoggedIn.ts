@@ -1,7 +1,7 @@
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Session } from "./auth/domain/Session.ts"
+import { Session } from "./domain/Session.ts"
 import { DashboardPage } from "./pages/dashboard/DashboardPage.ts"
 import { NotFound } from "./pages/NotFound.ts"
 import { SettingsPage } from "./pages/settings/SettingsPage.ts"

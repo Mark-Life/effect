@@ -1,5 +1,5 @@
+import { type IconName, icons } from "#domain/Icons"
 import type { Html } from "effect/ui/html"
-import { type IconName, icons } from "../domain/Icons.ts"
 
 /**
  * A decorative Lucide icon in the text colour. It is a line drawing

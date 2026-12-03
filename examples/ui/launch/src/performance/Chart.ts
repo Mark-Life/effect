@@ -1,4 +1,3 @@
-import { caption, srOnly } from "#shared/components/Classes"
 import {
   columns,
   format,
@@ -10,7 +9,8 @@ import {
   script,
   summary,
   value
-} from "#shared/domain/Results"
+} from "#domain/Results"
+import { caption, srOnly } from "#shared/components/Classes"
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
