@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises"
 import * as path from "node:path"
 import { codeToTokens } from "shiki"
 import { defineConfig, type Plugin } from "vite"
-import { toMarkdown } from "./src/domain/ArticleText.ts"
+import { toMarkdown } from "./src/shared/domain/ArticleText.ts"
 import {
   all,
   declaration,
@@ -14,10 +14,13 @@ import {
   test,
   whole,
   withImports
-} from "./src/domain/Excerpt.ts"
-import { before, type Folds, none } from "./src/domain/Fold.ts"
-import { Frontmatter, Islands } from "./src/domain/Island.ts"
-import { type Snippet, Snippets } from "./src/domain/Snippet.ts"
+} from "./src/shared/domain/Excerpt.ts"
+import { before, type Folds, none } from "./src/shared/domain/Fold.ts"
+import { Frontmatter, Islands } from "./src/shared/domain/Island.ts"
+import {
+  type Snippet,
+  Snippets
+} from "./src/shared/domain/Snippet.ts"
 
 const id = "virtual:snippets"
 const resolved = `\0${id}`
@@ -27,26 +30,26 @@ const sources: {
     readonly [string, Excerpt, Folds?]
   >
 } = {
-  intro: [["src/autocounter/Counter.ts", whole]],
+  intro: [["src/shared/components/Counter.ts", whole]],
   counter: [
     ["src/counter/effect/Page.ts", whole],
     ["src/counter/effect/Counter.ts", whole]
   ],
-  query: [["src/queries/effect/Posts.ts", whole]],
+  query: [["src/posts/effect/Posts.ts", whole]],
   tests: [
     [
-      "src/autocounter/Counter.story.test.ts",
+      "src/shared/components/Counter.story.test.ts",
       withImports(test("resets after the delay"))
     ],
     [
-      "src/autocounter/Counter.scene.test.ts",
+      "src/shared/components/Counter.scene.test.ts",
       withImports(
         all(declaration("count"), test("resets after the delay"))
       )
     ]
   ],
   play: [[
-    "src/autocounter/Counter.play.test.ts",
+    "src/shared/components/Counter.play.test.ts",
     withImports(
       all(
         declaration("count"),

@@ -1,4 +1,9 @@
-import { all, declaration, test, withImports } from "#domain/Excerpt"
+import {
+  all,
+  declaration,
+  test,
+  withImports
+} from "#shared/domain/Excerpt"
 import { assert, describe, it } from "@effect/vitest"
 import { Effect } from "effect"
 import { readFileSync } from "node:fs"
@@ -16,7 +21,7 @@ const listings = {
       declaration("count"),
       test("resets one second after the click")
     )
-  )(read("../autocounter/Counter.play.test.ts")),
+  )(read("../shared/components/Counter.play.test.ts")),
   signIn: withImports(
     all(
       declaration("alice"),

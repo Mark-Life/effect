@@ -11,13 +11,13 @@ import { FetchHttpClient } from "effect/http"
 import { BrowserHost } from "effect/ui/html"
 // An entry module defines no components. It imports them from the app:
 //
-// - `fixtures/domain/Note.ts`: the Schema, the errors and `NotesTag`
-// - `fixtures/services/Notes.ts`: the service all the I/O goes through
+// - `fixtures/notes/domain/Note.ts`: the Schema, the errors and `NotesTag`
+// - `fixtures/notes/services/Notes.ts`: the service all the I/O goes through
 // - `fixtures/notes/components/NoteEditor.ts`: a component too large for one
 //   `make` call. Its definition, `NoteEditorDef`, types the update slices,
 //   fragments and view that are written apart and joined by `make`.
-import type { Note } from "#domain/Note"
-import { NoteEditor } from "../fixtures/notes/components/NoteEditor.ts"
+import { NoteEditor } from "#notes/components/NoteEditor"
+import type { Note } from "#notes/domain/Note"
 
 const scratchpad: Note = { id: "scratchpad", title: "Scratchpad", body: "" }
 

@@ -4,7 +4,7 @@
  * Download a file the app makes with `HtmlFiles.download`, checked with
  * `TestFiles`.
  */
-import { Note } from "#domain/Note"
+import { Note } from "#notes/domain/Note"
 import { Effect, Layer, Schema } from "effect"
 import { Command, Component, UiSchema } from "effect/ui"
 import { Html, HtmlFiles } from "effect/ui/html"

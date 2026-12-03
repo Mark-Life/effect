@@ -1,9 +1,9 @@
-import { Session } from "#domain/Session"
+import { Session } from "#auth/domain/Session"
+import { LoggedOutRoute } from "#routes"
 import { Duration, Effect, Option, Redacted, Schema } from "effect"
 import { Command, Component, UiSchema, Validation } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Button, Field, fieldValidationProps, Form, FormFocusInvalid, Input } from "effect/ui/kit"
-import { LoggedOutRoute } from "../../routes.ts"
 
 const Rule = Validation.Rule
 

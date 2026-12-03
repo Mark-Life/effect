@@ -1,28 +1,36 @@
 /// <reference types="effect/ui/html/MarkdownContent" />
-import { caption } from "#components/Classes"
-import { Code } from "#components/Code"
-import { Icon } from "#components/Icon"
-import { LauncherPointer } from "#components/LauncherPointer"
-import { Listing, previewOf } from "#components/Listing"
-import { Permalink } from "#components/Permalink"
-import { type Feature, fromItem, type Layout } from "#domain/Feature"
-import { byline, Frontmatter, Islands } from "#domain/Island"
-import * as Prompt from "#domain/Prompt"
-import { fromDocument, fromHeading } from "#domain/Section"
-import { Snippets } from "#domain/Snippet"
 import { Effect, Option, Schema, Stream } from "effect"
 import { Head, Subscription } from "effect/ui"
 import { Html, Markdown } from "effect/ui/html"
 import source, { frontmatter } from "./article.md"
-import { Counter } from "./autocounter/Counter.ts"
 import { Page } from "./counter/effect/Page.ts"
 import { Architecture } from "./diagram/Architecture.ts"
 import { Diagram } from "./diagram/Diagram.ts"
-import { Kit } from "./kit/Kit.ts"
 import { Nav } from "./nav/Nav.ts"
 import { AllResults, PerformanceChart } from "./performance/Chart.ts"
 import { PlayTest } from "./playtest/PlayTest.ts"
 import { AgentPrompts } from "./prompt/AgentPrompts.ts"
+import { caption } from "./shared/components/Classes.ts"
+import { Code } from "./shared/components/Code.ts"
+import { Counter } from "./shared/components/Counter.ts"
+import { Icon } from "./shared/components/Icon.ts"
+import { LauncherPointer } from "./shared/components/LauncherPointer.ts"
+import { Listing, previewOf } from "./shared/components/Listing.ts"
+import { Permalink } from "./shared/components/Permalink.ts"
+import {
+  type Feature,
+  fromItem,
+  type Layout
+} from "./shared/domain/Feature.ts"
+import {
+  byline,
+  Frontmatter,
+  Islands
+} from "./shared/domain/Island.ts"
+import * as Prompt from "./shared/domain/Prompt.ts"
+import { fromDocument, fromHeading } from "./shared/domain/Section.ts"
+import { Snippets } from "./shared/domain/Snippet.ts"
+import { Kit } from "./shared/kit/Kit.ts"
 
 const article = Markdown.decodeDocument(source)
 

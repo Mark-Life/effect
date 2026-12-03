@@ -11,8 +11,8 @@ import { Html } from "effect/ui/html"
 // `NoteActivity` is the contract, a `Feature.Service` with the props (and
 // events) Schemas. `ActivityLog` is the app's implementation. Both are in
 // `fixtures/notes/components`.
-import { ActivityLog } from "../fixtures/notes/components/ActivityLog.ts"
-import { NoteActivity } from "../fixtures/notes/components/NoteActivity.ts"
+import { ActivityLog } from "#notes/components/ActivityLog"
+import { NoteActivity } from "#notes/components/NoteActivity"
 
 // Use a feature when the parent shouldn't pick the implementation: a live
 // one in the app, a cheap one in stories and tests, or one per customer. To

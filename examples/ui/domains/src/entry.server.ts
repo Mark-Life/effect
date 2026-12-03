@@ -1,12 +1,12 @@
 /// <reference types="effect/ui/html/HtmlServerViteDocument" />
-import { normalizeLabel } from "#domain/Domain"
-import { Domains } from "#services/Domains"
 import { Layer } from "effect"
 import type { HtmlServer } from "effect/ui/html"
 import { layerHttp } from "effect/ui/html/HtmlServerHttp"
 import { document } from "virtual:effect/ui/document"
 import { App } from "./App.ts"
 import { bootstrapConfig, bootstrapSearch } from "./bootstrap.ts"
+import { normalizeLabel } from "./domains/domain/Domain.ts"
+import { Domains } from "./domains/services/Domains.ts"
 import { AppRoute } from "./routes.ts"
 import { DomainsApiLive } from "./server/DomainsApiLive.ts"
 

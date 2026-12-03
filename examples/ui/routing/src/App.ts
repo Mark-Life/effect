@@ -1,4 +1,3 @@
-import { addSearchToHistory } from "#domain/SearchHistory"
 import { Array, Schema, String } from "effect"
 import { Component, Head, Router, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
@@ -9,6 +8,7 @@ import { HomePage } from "./pages/HomePage.ts"
 import { NestedPage } from "./pages/nested/route/is/very/nested/NestedPage.ts"
 import { NotFoundPage } from "./pages/NotFoundPage.ts"
 import { PersonPage } from "./pages/people/PersonPage.ts"
+import { addSearchToHistory } from "./people/domain/SearchHistory.ts"
 import { AppRoute } from "./routes.ts"
 
 const PeoplePage = Component.lazy(

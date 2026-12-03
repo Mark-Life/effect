@@ -4,9 +4,9 @@
  * Return your own messages from a Command, `Command.match` a shared one, and
  * pick which instance issues it.
  */
-import { Note, NoteSaveError, NotesTag } from "#domain/Note"
-import { ListNotes } from "#queries/ListNotes"
-import { Notes } from "#services/Notes"
+import { Note, NoteSaveError, NotesTag } from "#notes/domain/Note"
+import { ListNotes } from "#notes/queries/ListNotes"
+import { Notes } from "#notes/services/Notes"
 import { Effect, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Command, UiSchema } from "effect/ui"

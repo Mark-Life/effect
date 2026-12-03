@@ -2,10 +2,10 @@ import { assert, describe, it } from "@effect/vitest"
 import { DateTime, Option, Schema } from "effect"
 import { MarkdownParser } from "effect/ui/html"
 import { readFileSync } from "node:fs"
-import { toMarkdown } from "./domain/ArticleText.ts"
-import { Frontmatter, Islands } from "./domain/Island.ts"
-import { fromDocument } from "./domain/Section.ts"
-import type { Snippets } from "./domain/Snippet.ts"
+import { toMarkdown } from "./shared/domain/ArticleText.ts"
+import { Frontmatter, Islands } from "./shared/domain/Island.ts"
+import { fromDocument } from "./shared/domain/Section.ts"
+import type { Snippets } from "./shared/domain/Snippet.ts"
 
 const source = readFileSync(
   new URL("article.md", import.meta.url),

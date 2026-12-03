@@ -4,14 +4,15 @@
  * Place a headless `Listbox` with a `view` closure and apply its parts to your
  * own markup.
  */
+import { Listbox } from "#shared/kit/Listbox"
 import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Listbox } from "../fixtures/kit/Listbox.ts"
 
-// Read `fixtures/kit/Listbox.ts` first. It owns the open state, the filter,
-// the active row, the keyboard and the ARIA, and its `parts` returns plain
-// values (`shown`, `active`) and parts (`trigger`, `popup`, `option`...).
+// Read `fixtures/shared/kit/Listbox.ts` first. It owns the open state, the
+// filter, the active row, the keyboard and the ARIA, and its `parts` returns
+// plain values (`shown`, `active`) and parts (`trigger`, `popup`,
+// `option`...).
 
 // The templates a new note can start from. Rows go to the Listbox as Schema
 // data with only what it filters and announces: an id and a label. Richer

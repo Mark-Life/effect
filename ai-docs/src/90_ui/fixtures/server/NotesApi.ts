@@ -1,5 +1,5 @@
-import { Note, NoteResults, NoteSort } from "#domain/Note"
-import { Notes } from "#services/Notes"
+import { Note, NoteResults, NoteSort } from "#notes/domain/Note"
+import { Notes } from "#notes/services/Notes"
 import { Effect, Schema } from "effect"
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http"
 

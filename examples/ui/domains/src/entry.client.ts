@@ -1,10 +1,10 @@
-import { Domains } from "#services/Domains"
 import { Effect, Layer } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { Router } from "effect/ui"
 import { BrowserRouter, HtmlHydrate } from "effect/ui/html"
 import { App } from "./App.ts"
 import { bootstrapConfig } from "./bootstrap.ts"
+import { Domains } from "./domains/services/Domains.ts"
 import { AppRoute } from "./routes.ts"
 
 const Main = Layer.effectDiscard(Effect.gen(function*() {

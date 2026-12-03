@@ -4,8 +4,8 @@
  * Continue one trace across several Commands with `Command.SpanContext` and
  * `withParentSpan`.
  */
-import { Note } from "#domain/Note"
-import { Notes } from "#services/Notes"
+import { Note } from "#notes/domain/Note"
+import { Notes } from "#notes/services/Notes"
 import { Effect, Schema } from "effect"
 import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
