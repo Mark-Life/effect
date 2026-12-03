@@ -30,7 +30,7 @@ import {
 import * as Prompt from "./shared/domain/Prompt.ts"
 import { fromDocument, fromHeading } from "./shared/domain/Section.ts"
 import { Snippets } from "./shared/domain/Snippet.ts"
-import { Kit } from "./shared/kit/Kit.ts"
+import { Kit } from "./showcase/Kit.ts"
 
 const article = Markdown.decodeDocument(source)
 

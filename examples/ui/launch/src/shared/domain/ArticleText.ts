@@ -1,7 +1,7 @@
 import { Option, Schema } from "effect"
 import { MarkdownParser } from "effect/ui/html"
-import { modules } from "../kit/components.ts"
 import { byline, Frontmatter, Islands } from "./Island.ts"
+import { modules } from "./KitModules.ts"
 import {
   columns,
   format,

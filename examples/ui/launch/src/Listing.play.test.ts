@@ -3,9 +3,9 @@ import { Effect, Schema } from "effect"
 import { Html } from "effect/ui/html"
 import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
 import { Locator, TestHost } from "effect/ui/testing"
-import type { Snippet } from "../domain/Snippet.ts"
-import { Counter } from "./Counter.ts"
-import { Listing } from "./Listing.ts"
+import { Page } from "./counter/effect/Page.ts"
+import { Listing } from "./shared/components/Listing.ts"
+import type { Snippet } from "./shared/domain/Snippet.ts"
 
 const snippet = (name: string): Snippet => ({
   id: `counter/${name}`,
@@ -25,8 +25,8 @@ const CounterListing = Html.component({
   update: ($) => $.model,
   view: (h) =>
     Listing(h, {
-      files: [snippet("Counter.ts")],
-      example: Counter(h, { key: "example" }),
+      files: [snippet("Counter.ts"), snippet("Page.ts")],
+      example: Page(h, { key: "example" }),
       whole: true
     })
 })
@@ -45,10 +45,17 @@ it.layer(TestHost.layer(), { buildPerTest: true })(
         yield* play.click(
           Locator.inside(
             app,
-            HtmlLocator.role("button", { name: "+1" })
+            HtmlLocator.role("button", { name: "Increment" })
           )
         )
         yield* play.expect(count).toHaveText("1")
+        yield* play.click(
+          Locator.inside(
+            app,
+            HtmlLocator.role("button", { name: "Hide counter" })
+          )
+        )
+        yield* play.expect(count).toBeAbsent()
         yield* play.expect(
           HtmlLocator.role("button", { name: "Show code" })
         ).toHaveCount(0)

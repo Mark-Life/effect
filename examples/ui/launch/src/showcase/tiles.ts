@@ -1,3 +1,5 @@
+import { Icon } from "#shared/components/Icon"
+import type { Module } from "#shared/domain/KitModules"
 import { DateTime, Effect, Redacted, Schema, Stream } from "effect"
 import {
   Component,
@@ -61,8 +63,6 @@ import {
   VirtualGrid,
   VirtualList
 } from "effect/ui/kit"
-import { Icon } from "../components/Icon.ts"
-import type { Module } from "./components.ts"
 import {
   floating,
   keyboardCover,
