@@ -31,12 +31,12 @@ import { AppRoute } from "../fixtures/routes.ts"
 //
 //   domain ← services ← queries ← components, features ← pages
 //
-// Each folder imports only the folders to its left, and components and
-// features also import `kit`. Nothing imports a page except `App.ts`. A
-// second feature is a sibling of `notes/`, with its types in `domain/` and
-// its services in `services/`; a feature folder never has its own
-// `services/`. `services/` and `queries/` start flat and can grow feature
-// subfolders.
+// Within that chain, each folder imports only the folders to its left.
+// `kit` sits outside it, so components, features and pages can all import
+// it. Nothing imports a page except `App.ts`. A second feature is a sibling
+// of `notes/`, with its types in `domain/` and its services in `services/`;
+// a feature folder never has its own `services/`. `services/` and
+// `queries/` start flat and can grow feature subfolders.
 //
 // From other folders, import `domain`, `services` and `queries` through
 // subpath imports declared once in the app's package.json (as
