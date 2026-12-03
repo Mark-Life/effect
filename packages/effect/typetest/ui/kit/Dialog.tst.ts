@@ -46,6 +46,7 @@ describe("Dialog", () => {
 
   it("each part returns the builder it was given, and the portal and backdrop may draw nothing", () => {
     Dialog(h, {
+      onEmit: () => undefined,
       props: { open: false },
       view: (dialog) => {
         const trigger = dialog.trigger(

@@ -291,6 +291,7 @@ const ToasterTile = Component.provide(
     ],
     view: (h) =>
       ToastProvider(h, {
+        onEmit: () => undefined,
         props: { topLayer: false, timeout: 0 },
         view: (toastProvider) =>
           h.div
@@ -321,6 +322,7 @@ const ToasterTile = Component.provide(
 const pictures: Record<Module, Picture> = {
   Accordion: (h, on) =>
     Accordion(h, {
+      onEmit: () => undefined,
       key: "Accordion",
       props: { value: on ? ["first"] : [] },
       view: (accordion) =>
@@ -445,6 +447,7 @@ const pictures: Record<Module, Picture> = {
     }),
   CheckboxGroup: (h, on) =>
     CheckboxGroup(h, {
+      onEmit: () => undefined,
       key: "CheckboxGroup",
       props: { value: on ? fruits : [], allValues: fruits },
       view: (group) =>
@@ -1251,6 +1254,7 @@ const pictures: Record<Module, Picture> = {
     }),
   Toast: (h, on) =>
     ToastProvider(h, {
+      onEmit: () => undefined,
       key: "Toast",
       props: { topLayer: false, timeout: 0 },
       view: (toastProvider) =>

@@ -36,6 +36,7 @@ describe("Accordion", () => {
 
   it("each part returns the builder it was given, and the panel may draw nothing", () => {
     Accordion(h, {
+      onEmit: () => undefined,
       props: { value: [] },
       view: (accordion) => {
         expect(accordion.root(h.div)).type.toBe<Div>()

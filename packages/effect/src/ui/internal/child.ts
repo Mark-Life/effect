@@ -52,6 +52,12 @@ export const make = (
   owner?: View.Owner
 ): View.Child<any, any> => {
   const { onEmit } = options
+  if (
+    onEmit === undefined && "definition" in component && component.definition.shares !== undefined &&
+    component.definition.events.ast._tag !== "Never"
+  ) {
+    throw new Error(`${component.definition.name} requires onEmit to handle its events`)
+  }
   return {
     _tag: "Child",
     component: replaced?.get(component) ?? component as Component.Any,

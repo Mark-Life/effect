@@ -214,6 +214,7 @@ describe("p.part over a base part", () => {
       update: ($) => $.model,
       parts: (p) =>
         p.child(KitDialog, {
+          onEmit: () => undefined,
           props: { open: false },
           parts: (dialog) =>
             p.child(Menu, {

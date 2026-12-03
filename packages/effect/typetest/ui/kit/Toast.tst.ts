@@ -42,6 +42,7 @@ describe("ToastProvider", () => {
       update: ($) => $.model,
       view: (h) =>
         ToastProvider(h, {
+          onEmit: () => undefined,
           view: (toastProvider) => {
             expect(toastProvider.toasts).type.toBe<ReadonlyArray<ToastItem>>()
             expect(toastProvider.viewport(h.div.on("click", Msg.Clicked())))
@@ -79,6 +80,7 @@ describe("ToastProvider", () => {
       update: ($) => $.model,
       view: (h) =>
         ToastProvider(h, {
+          onEmit: () => undefined,
           view: (toastProvider) => {
             expect(toastProvider.viewport).type.not.toBeCallableWith(h.section)
             expect(toastProvider.root).type.not.toBeCallableWith({

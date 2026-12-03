@@ -527,6 +527,7 @@ const Mixed = Html.component({
   update: ($) => $.model,
   view: (h) =>
     Dialog(h, {
+      onEmit: () => undefined,
       key: "outer",
       props: { open: true },
       view: (outerDialog) =>
@@ -534,12 +535,14 @@ const Mixed = Html.component({
           outerDialog.portal(h.div)?.children(
             outerDialog.popup(h.div.class("outer")).children(
               Drawer(h, {
+                onEmit: () => undefined,
                 props: { open: true },
                 view: (drawer) =>
                   h.div(
                     drawer.portal(h.div)?.children(
                       drawer.popup(h.div.class("middle")).children(
                         Dialog(h, {
+                          onEmit: () => undefined,
                           key: "inner",
                           props: { open: true },
                           view: (innerDialog) =>
@@ -598,6 +601,7 @@ describe("a Drawer among Dialogs", () => {
         view: (h) => {
           const drawer = (key: string, open: boolean, beside?: View.Content<never, any>) =>
             Drawer(h, {
+              onEmit: () => undefined,
               key,
               props: { open },
               view: (d) => h.div(d.portal(h.div)?.children(d.popup(h.div.class(key))), beside)
@@ -635,6 +639,7 @@ describe("a Drawer among Dialogs", () => {
         update: ($) => $.model,
         view: (h) =>
           Drawer(h, {
+            onEmit: () => undefined,
             key: "outer",
             props: { open: true },
             view: (outer) =>
@@ -642,6 +647,7 @@ describe("a Drawer among Dialogs", () => {
                 outer.portal(h.div)?.children(
                   outer.popup(h.div.class("outer")).children(
                     Drawer(h, {
+                      onEmit: () => undefined,
                       key: "inner",
                       props: { open: true, nested: false },
                       view: (inner) =>

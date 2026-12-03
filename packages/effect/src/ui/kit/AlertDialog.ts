@@ -204,6 +204,7 @@ export const AlertDialog = <Msg, RV = never, RF = never>(
 ): ReturnType<typeof Dialog<Msg, RV, RF>> =>
   Dialog<Msg, RV, RF>(h, {
     ...options,
+    onEmit: options.onEmit ?? (() => undefined),
     props: {
       ...options.props,
       modal: true,

@@ -28,6 +28,7 @@ export const Shell = Html.component({
   update: ($) => $.model,
   view: (h) =>
     ToastProvider(h, {
+      onEmit: () => undefined,
       props: { limit: 3, swipeDirections: ["right"] },
       view: (toastProvider) =>
         h.div(

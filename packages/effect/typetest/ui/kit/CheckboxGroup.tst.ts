@@ -30,6 +30,7 @@ describe("CheckboxGroup", () => {
       update: ($) => $.model,
       view: (h) =>
         CheckboxGroup(h, {
+          onEmit: () => undefined,
           props: { value: ["a"], allValues: ["a", "b"] },
           view: (checkboxGroup) => {
             expect(checkboxGroup.value).type.toBe<ReadonlyArray<string>>()

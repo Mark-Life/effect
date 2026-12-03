@@ -851,6 +851,7 @@ const Above = Html.component({
   },
   view: (h, { state, transitioned }) =>
     ToastProvider(h, {
+      onEmit: () => undefined,
       view: (toastProvider) =>
         h.div(
           h.button.attr("id", "open").on("click", AboveMessage.Opened())
@@ -862,6 +863,7 @@ const Above = Html.component({
             ? h.span.onMount(Transition())
             : null,
           Dialog(h, {
+            onEmit: () => undefined,
             props: { open: state !== "closed" },
             view: (dialog) => {
               const portal = dialog.portal(h.div)?.children(

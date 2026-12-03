@@ -156,6 +156,7 @@ const Page = Html.component({
       Settled: ({ open }: { readonly open: boolean }) => Message.Settled({ which, open })
     })
     return ToastProvider(h, {
+      onEmit: () => undefined,
       view: (toastProvider) =>
         h.div(
           h.button.attr("id", "page").children("Page"),

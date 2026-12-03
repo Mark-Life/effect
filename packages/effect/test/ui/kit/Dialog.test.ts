@@ -431,6 +431,7 @@ const Nested = Html.component({
   },
   view: (h, model) =>
     Dialog(h, {
+      onEmit: () => undefined,
       key: "outer",
       props: { open: true },
       view: (outerDialog) =>
@@ -513,6 +514,7 @@ describe("nested dialogs", () => {
     view: (h) => {
       const dialog = (key: string, open: boolean, beside?: View.Content<never, any>) =>
         Dialog(h, {
+          onEmit: () => undefined,
           key,
           props: { open },
           view: (d) =>

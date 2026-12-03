@@ -245,9 +245,9 @@ const omittedParts = [
 
 const handlers = <Msg>(
   onEmit: View.Child.Options<ContextMenuProps, ContextMenuEvents, Msg>["onEmit"]
-): View.Child.Options<MenuProps, MenuEvents, Msg>["onEmit"] =>
+): NonNullable<View.Child.Options<MenuProps, MenuEvents, Msg>["onEmit"]> =>
   onEmit === undefined
-    ? undefined
+    ? () => undefined
     : typeof onEmit === "function"
     ? (event) => event._tag === "RequestedQuery" ? undefined : onEmit(event)
     : { ...onEmit, RequestedQuery: () => undefined }

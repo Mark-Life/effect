@@ -89,6 +89,7 @@ describe("Drawer", () => {
 
   it("each part returns the builder it was given, and the portal and backdrop may draw nothing", () => {
     Drawer(h, {
+      onEmit: () => undefined,
       props: { open: false },
       view: (drawer) => {
         expect(drawer.popup(h.div)).type.toBe<Div>()

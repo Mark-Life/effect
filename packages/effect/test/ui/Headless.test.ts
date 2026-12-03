@@ -305,6 +305,26 @@ const Counted = Html.component({
 })
 
 describe("headless components", () => {
+  it("rejects an eventful provider without a handler at declaration time", () => {
+    const Owner = Component.define({
+      name: "Owner",
+      model: Schema.Null,
+      message: Schema.Never,
+      events: Schema.String,
+      shares: () => true
+    }).make({ init: () => null, update: ($) => $.model })
+    const host = Html.component({ name: "Host", model: Schema.Null, message: Schema.Never }).make({
+      init: () => null,
+      update: ($) => $.model,
+      view: (h) => h.div()
+    })
+    // @ts-expect-error: exercise untyped hosting
+    assert.throws(() => Component.withProviders(host, [Owner]), /place Owner with onEmit/)
+    const h = {} as View.HelperBase<never, unknown>
+    // @ts-expect-error: exercise untyped placement
+    assert.throws(() => Owner(h, { view: () => "" }), /Owner requires onEmit/)
+  })
+
   it.effect("a child in the closure reads the props its author gives, though the headless component hasn't drawn them yet", () =>
     provideHost(Effect.gen(function*() {
       const root = yield* TestHost.mount(Counted, {})

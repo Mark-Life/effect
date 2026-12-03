@@ -177,6 +177,7 @@ describe("CheckboxGroup", { concurrent: false }, () => {
         update: ($) => $.model,
         view: (h) =>
           CheckboxGroup(h, {
+            onEmit: () => undefined,
             props: { value: [], allValues: ["apple", "pear"] },
             view: (checkboxGroup) =>
               checkboxGroup.root(h.div).children(

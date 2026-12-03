@@ -1739,7 +1739,7 @@ export interface Headless<
   <Msg, RV = never, RF = never>(
     h: View.HelperBase<Msg, unknown>,
     options:
-      & View.Child.Options<Props, Events, NoInfer<Msg>>
+      & PlacementOptions<Props, Events, NoInfer<Msg>, Sh>
       & {
         /** Shown if the child fails, until its key changes. Without it, the child is blank. */
         readonly fallback?:
@@ -1860,6 +1860,13 @@ export type SharedLookup = (owner: Shared.Owner, optional?: boolean) => unknown
  * @since 4.2.0
  */
 export type SharedRecord = { readonly [name: string]: unknown }
+
+type PlacementOptions<P, E, Msg, Sh> =
+  & View.Child.Options<P, E, Msg>
+  & (
+    [Sh] extends [never] ? unknown : [E] extends [never] ? unknown
+    : { readonly onEmit: object }
+  )
 
 /**
  * Helper types for `Headless`.
@@ -2033,7 +2040,7 @@ export interface PartsHelper<Msg, Props, V extends View.Elements> {
   child<P, E, Pt, R2, Rcv, Sh2, Out>(
     component: Headless<P, E, Pt, R2, Rcv, Sh2, never, never>,
     options:
-      & View.Child.Options<P, E, Msg>
+      & PlacementOptions<P, E, Msg, Sh2>
       & {
         /** The parts the consumer's `view` gets, from the child's. */
         readonly parts: (parts: Pt) => Out
@@ -5515,11 +5522,13 @@ export type HostedRequirements<Ps extends ReadonlyArray<unknown>, Above = never,
  * @since 4.2.0
  */
 export type Hostable<Ps extends ReadonlyArray<unknown>> = {
-  readonly [K in keyof Ps]: [Unowned<Ps[K]>] extends [never] ? Unique<Ps, K> : Unowned<Ps[K]>
+  readonly [K in keyof Ps]: [Unhostable<Ps[K]>] extends [never] ? Unique<Ps, K> : Unhostable<Ps[K]>
 }
 
 // Checked per member, so an entry typed as a union fails when any of its owners would.
-type Unowned<P> = P extends unknown ? [Shared.Of<P>] extends [never] ? "A provider is an owner: it has shares" : never
+type Unhostable<P> = P extends unknown ? [Shared.Of<P>] extends [never] ? "A provider is an owner: it has shares"
+  : [Events<P>] extends [never] ? never
+  : "Place a provider with events using onEmit"
   : never
 
 // A name widened to `string` can't be told apart: the runtime throws for a duplicate.
@@ -5563,7 +5572,7 @@ type HostedEntry<HostProps, HostModel> =
 type Plain<Ps extends ReadonlyArray<unknown>> = [Unplain<Ps[number]>] extends [never] ? unknown
   : ReadonlyArray<Unplain<Ps[number]>>
 type Unplain<P> =
-  | Unowned<P>
+  | Unhostable<P>
   | ([RequiredProps<P>] extends [never] ? never
     : "A provider's props are all optional, or it is listed with a function that returns them")
 
@@ -5584,6 +5593,7 @@ type HostTakes<C, HostProps, HostModel> = [Props<C>] extends [HostProps] ? KeyTa
  *
  * A provider is a headless component with `shares`. Define it with `Component.define` and no `elements`
  * to use it under either an HTML or OpenTUI host. List it alone when its props are all optional.
+ * Only eventless owners can be hosted. Place an owner with events in a view and supply `onEmit`.
  * For required or derived props, use `[Session, (props, model) => ({ user: props.user })]`.
  * The function receives the host's props and Model at initialization, after each update and when
  * the host's props change. The provider keeps its Model when its props change.
@@ -5721,7 +5731,11 @@ export const withProviders: {
     ...(component.hosts ?? [])
   ]
   const names = new Set<string>()
-  for (const [{ definition: { name } }] of hosts) {
+  for (const [provider] of hosts) {
+    const { name } = provider.definition
+    if (isHeadless(provider) && provider.events.ast._tag !== "Never") {
+      throw new Error(`Component.withProviders: place ${name} with onEmit to handle its events`)
+    }
     if (names.has(name)) throw new Error(`Component.withProviders: two providers are named ${name}`)
     names.add(name)
   }

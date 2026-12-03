@@ -73,6 +73,26 @@ const PropsShell = Html.component({
 })
 
 describe("Component.withProviders", () => {
+  it("requires an eventful owner to be placed with an event handler", () => {
+    const Owner = Component.define({
+      name: "Owner",
+      model: Schema.Null,
+      message: Schema.Never,
+      events: SidebarMessage,
+      shares: () => true
+    }).make({ init: () => null, update: ($) => $.model })
+    expect(Component.withProviders).type.not.toBeCallableWith([Owner])
+    expect(Component.withProviders).type.not.toBeCallableWith(Shell, [[Owner, () => ({})]])
+    Html.component({ name: "Parent", model: Schema.Null, message: SidebarMessage }).make({
+      init: () => null,
+      update: ($) => $.model,
+      view: (h) => {
+        expect(Owner).type.not.toBeCallableWith(h, { view: () => h.div() })
+        return Owner(h, { onEmit: (event) => event, view: () => h.div() })
+      }
+    })
+  })
+
   it("removes what the listed providers share, each from the ones listed before it", () => {
     const App = Shell.pipe(Component.withProviders([Sidebar, Theme]))
     expect<Component.Requirements<typeof App>>().type.toBe<never>()

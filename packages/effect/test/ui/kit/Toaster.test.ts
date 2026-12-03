@@ -13,6 +13,7 @@ const App = Html.component({
   update: ($) => $.model,
   view: (h) =>
     ToastProvider(h, {
+      onEmit: () => undefined,
       view: (toastProvider) =>
         h.div(
           ToasterRelay(h, {}),

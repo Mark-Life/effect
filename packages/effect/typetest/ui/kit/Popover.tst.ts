@@ -43,6 +43,7 @@ describe("Popover", () => {
   it("each part returns the builder it was given, and the portal and backdrop may be absent", () => {
     expect<Component.Headless.Requirements<typeof Popover>>().type.toBe<never>()
     const child = Popover(h, {
+      onEmit: () => undefined,
       key: "p",
       props: { open: false },
       view: (popover) => {
