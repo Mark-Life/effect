@@ -9,10 +9,9 @@ import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 // `Collapsible` declares `slots: ["summary", "body"]` and places each one
-// with `h.slots.<name>`. Read `fixtures/shared/kit/Collapsible.ts` for that
-// side.
-import { NoteLinkPicker } from "#notes/components/NoteLinkPicker"
-import { Collapsible } from "#shared/kit/Collapsible"
+// with `h.slots.<name>`. Read `fixtures/kit/Collapsible.ts` for that side.
+import { NoteLinkPicker } from "#components/NoteLinkPicker"
+import { Collapsible } from "#kit/Collapsible"
 
 // Slots or headless? Use slots when the child owns the frame and its state
 // and the parent only fills the holes: a collapsible, a card, a dialog

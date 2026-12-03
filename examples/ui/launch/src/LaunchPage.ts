@@ -3,9 +3,24 @@ import { Effect, Option, Schema, Stream } from "effect"
 import { Head, Subscription } from "effect/ui"
 import { Html, Markdown } from "effect/ui/html"
 import source, { frontmatter } from "./article.md"
-import { Page } from "./counter/effect/Page.ts"
-import { Architecture } from "./diagram/Architecture.ts"
-import { Diagram } from "./diagram/Diagram.ts"
+import { caption } from "./components/Classes.ts"
+import { Code } from "./components/Code.ts"
+import { Counter } from "./components/Counter.ts"
+import { Page } from "./components/counter/effect/Page.ts"
+import { Architecture } from "./components/diagram/Architecture.ts"
+import { Diagram } from "./components/diagram/Diagram.ts"
+import { Icon } from "./components/Icon.ts"
+import { LauncherPointer } from "./components/LauncherPointer.ts"
+import { Listing, previewOf } from "./components/Listing.ts"
+import { Nav } from "./components/nav/Nav.ts"
+import {
+  AllResults,
+  PerformanceChart
+} from "./components/performance/Chart.ts"
+import { Permalink } from "./components/Permalink.ts"
+import { PlayTest } from "./components/playtest/PlayTest.ts"
+import { AgentPrompts } from "./components/prompt/AgentPrompts.ts"
+import { Kit } from "./components/showcase/Kit.ts"
 import {
   type Feature,
   fromItem,
@@ -15,18 +30,6 @@ import { byline, Frontmatter, Islands } from "./domain/Island.ts"
 import * as Prompt from "./domain/Prompt.ts"
 import { fromDocument, fromHeading } from "./domain/Section.ts"
 import { Snippets } from "./domain/Snippet.ts"
-import { Nav } from "./nav/Nav.ts"
-import { AllResults, PerformanceChart } from "./performance/Chart.ts"
-import { PlayTest } from "./playtest/PlayTest.ts"
-import { AgentPrompts } from "./prompt/AgentPrompts.ts"
-import { caption } from "./shared/components/Classes.ts"
-import { Code } from "./shared/components/Code.ts"
-import { Counter } from "./shared/components/Counter.ts"
-import { Icon } from "./shared/components/Icon.ts"
-import { LauncherPointer } from "./shared/components/LauncherPointer.ts"
-import { Listing, previewOf } from "./shared/components/Listing.ts"
-import { Permalink } from "./shared/components/Permalink.ts"
-import { Kit } from "./showcase/Kit.ts"
 
 const article = Markdown.decodeDocument(source)
 

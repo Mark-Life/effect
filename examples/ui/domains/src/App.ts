@@ -4,6 +4,7 @@ import { Command, Component, Head, Router, UiSchema, UiStruct } from "effect/ui"
 import { Html, HtmlCommand, HtmlHead } from "effect/ui/html"
 import { Dialog, Select, type SelectItem, VirtualList } from "effect/ui/kit"
 import { bootstrapConfig } from "./bootstrap.ts"
+import { Icon, Logo } from "./components/Icon.ts"
 import { AvailableDomain, type Domain, type DomainName, domainTlds } from "./domain/Domain.ts"
 import {
   AvailabilityFilter,
@@ -22,11 +23,10 @@ import {
   TOP_RESULT_COUNT,
   topRange
 } from "./domain/Listing.ts"
-import { SearchDomains } from "./domains/queries/SearchDomains.ts"
-import { failedSearchMessage, invalidQueryMessage, searchState } from "./domains/search.ts"
+import { failedSearchMessage, invalidQueryMessage, searchState } from "./domain/search.ts"
 import { NotFoundPage } from "./pages/NotFoundPage.ts"
+import { SearchDomains } from "./queries/SearchDomains.ts"
 import { AppRoute, labelOfRoute, queryOf } from "./routes.ts"
-import { Icon, Logo } from "./shared/components/Icon.ts"
 
 const PREVIEW_RESULT_COUNT = 36
 const VISIBLE_MARGIN = 12

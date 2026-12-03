@@ -1,11 +1,11 @@
 import { Console, Effect, Option, Schema } from "effect"
 import { Command, Component, Head, Router, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { SessionStore } from "./auth/services/SessionStore.ts"
 import { Session } from "./domain/Session.ts"
 import { LoggedIn } from "./LoggedIn.ts"
 import { LoggedOut } from "./LoggedOut.ts"
 import { AppRoute, LoggedInRoute, LoggedOutRoute } from "./routes.ts"
+import { SessionStore } from "./services/SessionStore.ts"
 
 export const AppModel = UiSchema.TaggedEnum({
   LoggedOut: { route: LoggedOutRoute },

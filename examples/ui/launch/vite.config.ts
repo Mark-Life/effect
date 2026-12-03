@@ -27,26 +27,26 @@ const sources: {
     readonly [string, Excerpt, Folds?]
   >
 } = {
-  intro: [["src/shared/components/Counter.ts", whole]],
+  intro: [["src/components/Counter.ts", whole]],
   counter: [
-    ["src/counter/effect/Page.ts", whole],
-    ["src/counter/effect/Counter.ts", whole]
+    ["src/components/counter/effect/Page.ts", whole],
+    ["src/components/counter/effect/Counter.ts", whole]
   ],
-  query: [["src/posts/effect/Posts.ts", whole]],
+  query: [["src/components/posts/effect/Posts.ts", whole]],
   tests: [
     [
-      "src/shared/components/Counter.story.test.ts",
+      "src/components/Counter.story.test.ts",
       withImports(test("resets after the delay"))
     ],
     [
-      "src/shared/components/Counter.scene.test.ts",
+      "src/components/Counter.scene.test.ts",
       withImports(
         all(declaration("count"), test("resets after the delay"))
       )
     ]
   ],
   play: [[
-    "src/shared/components/Counter.play.test.ts",
+    "src/components/Counter.play.test.ts",
     withImports(
       all(
         declaration("count"),
@@ -80,8 +80,8 @@ const sources: {
     ),
     before("it.effect(", "Imports and setup")
   ]],
-  provider: [["src/provider/CartProvider.ts", whole], [
-    "src/provider/Shop.ts",
+  provider: [["src/components/provider/CartProvider.ts", whole], [
+    "src/components/provider/Shop.ts",
     whole
   ]]
 }

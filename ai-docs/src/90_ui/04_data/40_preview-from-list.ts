@@ -5,10 +5,10 @@
  * `UiAtom` holds the preview outside the detail query's cache.
  */
 import { Note } from "#domain/Note"
-import { GetNote } from "#notes/queries/GetNote"
-import { ListNotes } from "#notes/queries/ListNotes"
-import { Notes } from "#notes/services/Notes"
+import { GetNote } from "#queries/GetNote"
+import { ListNotes } from "#queries/ListNotes"
 import { AppRoute } from "#routes"
+import { Notes } from "#services/Notes"
 import { Layer, Option, Schema, Struct } from "effect"
 import { AsyncResult, Atom } from "effect/reactivity"
 import { Component, UiAtom, UiSchema } from "effect/ui"

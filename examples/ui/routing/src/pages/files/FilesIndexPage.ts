@@ -1,5 +1,5 @@
+import { EntryList } from "#components/EntryList"
 import { fileTree } from "#domain/FileTree"
-import { EntryList } from "#files/components/EntryList"
 import type { Html } from "effect/ui/html"
 
 export const FilesIndexPage = <M>(h: Html.H<M>) =>

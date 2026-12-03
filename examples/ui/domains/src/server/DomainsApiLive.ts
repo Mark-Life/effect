@@ -1,5 +1,5 @@
-import { DomainsApi } from "#domains/api/DomainsApi"
-import { Domains } from "#domains/services/Domains"
+import { DomainsApi } from "#domain/DomainsApi"
+import { Domains } from "#services/Domains"
 import { Effect, Layer } from "effect"
 import { HttpServer } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"

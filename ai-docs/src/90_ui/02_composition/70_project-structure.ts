@@ -12,53 +12,55 @@ import { AppRoute } from "../fixtures/routes.ts"
 
 // The fixtures are laid out as `src/` would be in a real app:
 //
-//   App.ts                      root component; imports the pages
-//   routes.ts                   AppRoute, apart from App.ts so pages can link
-//   domain/Note.ts              Schemas, errors, pure functions, Query.Tags
-//   notes/                      a feature: what only it uses
-//     services/Notes.ts         one service and its Layers per file
-//     queries/GetNote.ts        one Query per file (ListNotes, SearchNotes…)
-//     components/NoteEditor.ts  a component and the Commands it runs
-//   shared/                     used by two or more features, same shape
-//     kit/Listbox.ts            headless or slotted parts no feature owns
-//   pages/                      one file per route, folders mirror the URL
-//     NotesIndex.ts             /
-//     notes/NotePage.ts         /notes/:id (a param segment gets no folder)
-//     search/SearchPage.ts      /search
-//   server/NotesApi.ts          the JSON API the Notes service calls
+//   App.ts                    root component; imports the pages
+//   routes.ts                 AppRoute, apart from App.ts so pages can link
+//   domain/Note.ts            Schemas, errors, pure functions, Query.Tags
+//   services/Notes.ts         one service and its Layers per file
+//   queries/GetNote.ts        one Query per file (ListNotes, SearchNotes…)
+//   components/NoteEditor.ts  a component and the Commands it runs
+//   kit/Listbox.ts            headless or slotted parts; imports no app code
+//   pages/                    one file per route, folders mirror the URL
+//     NotesIndex.ts           /
+//     notes/NotePage.ts       /notes/:id (a param segment gets no folder)
+//     search/SearchPage.ts    /search
+//   server/NotesApi.ts        the JSON API the Notes service calls
 //
-// `domain/` is the app's vocabulary, so it stays top-level and every folder
-// reads it. It imports only packages and other `domain` files, starts flat
-// and can grow subfolders (`domain/orders/Order.ts`). There is no top-level
-// `services/`, `queries/`, `components/` or `kit/`, and no `domain/` inside
-// a feature or `shared/`. Imports point one way:
+// What a file defines decides its top-level folder, and those folders are
+// the same in every app, so the first path segment says what kind of file it
+// is. There are no feature folders and no `shared/`. An `HttpApi` that a
+// service and the server both import is a Schema, so it goes in `domain/`.
 //
-//   domain ← shared ← features ← pages, server ← App.ts, entries
+// Every folder starts flat. One that gets long can grow subfolders, grouped
+// on its own terms: `components/nav/`, or `queries/orders/` for the queries
+// that read `Orders`. The names in one folder don't have to match the names
+// in another. A subfolder only sorts files of one kind, so it never sits
+// beside the kind folders (`nav/components/`) and never contains one
+// (`components/nav/services/`). `pages/` is the exception: its folders
+// mirror the URL.
 //
-// Inside a feature and inside `shared/` they go
-// `services ← queries ← components`, and `shared/kit` imports no app code.
-// A feature never imports another feature: pages are where features meet.
-// Services, queries and components start in their feature. When a second
-// feature needs one, move it to `shared/` with what it imports from the
-// feature, because `shared/` never imports a feature.
+// Imports point one way:
+//
+//   domain ← services ← queries ← components ← pages ← App.ts, entries
+//
+// `domain/` imports only `domain/` and packages. `kit/` imports no app
+// code, and components and pages can import it. `server/` imports `domain`
+// and `services`. Only `App.ts` imports pages.
 //
 // One subpath import in the app's package.json covers every folder:
 //
 //   "imports": { "#*": "./src/*.ts" }
 //
 // Node, TypeScript, Vite and Vitest all read `imports` with no other config,
-// so a server entry still runs under plain `node`. Inside its own top-level
-// folder a file imports relatively, with the `.ts` extension. Anything
-// outside it goes through `#` with no extension: `#domain/Note`,
-// `#notes/queries/GetNote`, `#shared/kit/Listbox`, `#routes`. Root files
-// (`App.ts`, `routes.ts`, entries) import relatively. A feature's `#`
-// imports all start with `#domain/` or `#shared/`, or are `#routes`, so a
-// cross-feature import is easy to spot.
+// so a server entry still runs under plain `node`, and a new subfolder needs
+// no edit. Inside its own top-level folder a file imports relatively, with
+// the `.ts` extension. Anything outside it goes through `#` with no
+// extension: `#domain/Note`, `#queries/GetNote`, `#components/nav/Nav`,
+// `#routes`. Root files (`App.ts`, `routes.ts`, entries) import relatively.
 //
-// Commands live in the file of the component that runs them, never in a
-// shared `commands/` folder. When two components need the same write, they
-// share the service method and each keeps its own Command. Queries get their
-// own folder because pages, components and the server all read them.
+// Commands live in the file of the component that runs them; there is no
+// `commands/` folder. When two components need the same write, they share
+// the service method and each keeps its own Command. Queries get their own
+// folder because pages, components and the server all read them.
 //
 // A component provides the domain Layers it needs in its own file with
 // `Component.provide`: its Commands, its queries and the services they
