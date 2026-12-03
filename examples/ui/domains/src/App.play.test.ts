@@ -1,3 +1,4 @@
+import { Domains } from "#services/Domains"
 import { assert, it } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import { TestClock } from "effect/testing"
@@ -6,7 +7,6 @@ import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
 import { Locator, TestHost } from "effect/ui/testing"
 import { App } from "./App.ts"
 import { AppRoute } from "./routes.ts"
-import { Domains } from "./services/Domains.ts"
 
 const AppTest = (url: string) =>
   Layer.mergeAll(

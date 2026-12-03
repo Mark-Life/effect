@@ -23,5 +23,5 @@ events to its own messages. Each component provides its own Layers with
   Load a page from its own chunk with `Component.lazy`, with a fallback and
   preloading.
 - **[Organizing an Effect UI app](./70_project-structure.ts)**:
-  Folder layout, `#domain` and `#queries` imports, and where Commands and
-  Layers live.
+  Folder layout, `#domain`, `#services` and `#queries` imports, and where
+  Commands and Layers live.

@@ -1,9 +1,9 @@
 import { ListNotes } from "#queries/ListNotes"
+import { Notes } from "#services/Notes"
 import { Layer, Match, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Component, Head, UiSchema, UiStruct } from "effect/ui"
 import { Html, HtmlHead } from "effect/ui/html"
-import { Notes } from "../notes/services/Notes.ts"
 import { AppRoute } from "../routes.ts"
 
 export const NotesIndexMessage = UiSchema.TaggedEnum({

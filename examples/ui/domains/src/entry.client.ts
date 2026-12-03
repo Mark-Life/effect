@@ -1,3 +1,4 @@
+import { Domains } from "#services/Domains"
 import { Effect, Layer } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { Router } from "effect/ui"
@@ -5,7 +6,6 @@ import { BrowserRouter, HtmlHydrate } from "effect/ui/html"
 import { App } from "./App.ts"
 import { bootstrapConfig } from "./bootstrap.ts"
 import { AppRoute } from "./routes.ts"
-import { Domains } from "./services/Domains.ts"
 
 const Main = Layer.effectDiscard(Effect.gen(function*() {
   const root = yield* HtmlHydrate.hydrateEffect(

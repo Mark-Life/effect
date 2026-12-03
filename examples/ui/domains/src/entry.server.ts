@@ -1,5 +1,6 @@
 /// <reference types="effect/ui/html/HtmlServerViteDocument" />
 import { normalizeLabel } from "#domain/Domain"
+import { Domains } from "#services/Domains"
 import { Layer } from "effect"
 import type { HtmlServer } from "effect/ui/html"
 import { layerHttp } from "effect/ui/html/HtmlServerHttp"
@@ -8,7 +9,6 @@ import { App } from "./App.ts"
 import { bootstrapConfig, bootstrapSearch } from "./bootstrap.ts"
 import { AppRoute } from "./routes.ts"
 import { DomainsApiLive } from "./server/DomainsApiLive.ts"
-import { Domains } from "./services/Domains.ts"
 
 // Runs before the client entry loads, so typing during startup shows at once.
 const bootstrap = `<script>(${bootstrapSearch})(${JSON.stringify(bootstrapConfig)}, ${normalizeLabel})</script>`

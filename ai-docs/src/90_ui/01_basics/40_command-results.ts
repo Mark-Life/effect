@@ -6,11 +6,11 @@
  */
 import { Note, NoteSaveError, NotesTag } from "#domain/Note"
 import { ListNotes } from "#queries/ListNotes"
+import { Notes } from "#services/Notes"
 import { Effect, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Notes } from "../fixtures/notes/services/Notes.ts"
 
 // Two ways to shape a Command's result:
 //

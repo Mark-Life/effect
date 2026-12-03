@@ -7,11 +7,11 @@
 import { Note } from "#domain/Note"
 import { GetNote } from "#queries/GetNote"
 import { ListNotes } from "#queries/ListNotes"
+import { Notes } from "#services/Notes"
 import { Layer, Option, Schema, Struct } from "effect"
 import { AsyncResult, Atom } from "effect/reactivity"
 import { Component, UiAtom, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Notes } from "../fixtures/notes/services/Notes.ts"
 import { AppRoute } from "../fixtures/routes.ts"
 
 // Keep the card schema and preview slot in a shared module so neither page

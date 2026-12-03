@@ -6,11 +6,11 @@
  */
 import { GetNote } from "#queries/GetNote"
 import { SearchNotes } from "#queries/SearchNotes"
+import { Notes } from "#services/Notes"
 import { Layer, Option, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Component, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
-import { Notes } from "../fixtures/notes/services/Notes.ts"
 
 export const NoteSidebarMessage = UiSchema.TaggedEnum({
   UpdatedSearch: { q: Schema.String },

@@ -1,4 +1,5 @@
 import { GetNote } from "#queries/GetNote"
+import { Notes } from "#services/Notes"
 import { Layer, Option, Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"
 import { Component, Head, UiSchema } from "effect/ui"
@@ -7,7 +8,6 @@ import { Collapsible } from "../../kit/Collapsible.ts"
 import { ActivityLog } from "../../notes/components/ActivityLog.ts"
 import { NoteActivity } from "../../notes/components/NoteActivity.ts"
 import { NoteEditor } from "../../notes/components/NoteEditor.ts"
-import { Notes } from "../../notes/services/Notes.ts"
 
 export const NotePageMessage = UiSchema.TaggedEnum({
   SavedNote: {},

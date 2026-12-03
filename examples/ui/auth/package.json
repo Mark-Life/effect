@@ -4,7 +4,8 @@
   "type": "module",
   "version": "0.0.0",
   "imports": {
-    "#domain/*": "./src/domain/*.ts"
+    "#domain/*": "./src/domain/*.ts",
+    "#services/*": "./src/services/*.ts"
   },
   "scripts": {
     "dev": "vite"

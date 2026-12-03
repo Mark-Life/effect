@@ -5,7 +5,8 @@
   "version": "0.0.0",
   "imports": {
     "#domain/*": "./src/90_ui/fixtures/domain/*.ts",
-    "#queries/*": "./src/90_ui/fixtures/queries/*.ts"
+    "#queries/*": "./src/90_ui/fixtures/queries/*.ts",
+    "#services/*": "./src/90_ui/fixtures/services/*.ts"
   },
   "dependencies": {
     "@effect/ai-anthropic": "workspace:*",

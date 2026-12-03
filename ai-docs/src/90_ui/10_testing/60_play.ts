@@ -5,6 +5,7 @@
  * `TestClock`.
  */
 import type { Note } from "#domain/Note"
+import { Notes } from "#services/Notes"
 import { assert, layer } from "@effect/vitest"
 import { Effect, Layer } from "effect"
 import { TestClock } from "effect/testing"
@@ -12,7 +13,6 @@ import { Component } from "effect/ui"
 import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
 import { TestHost } from "effect/ui/testing"
 import { NoteEditorEvents, NoteEditorNoDeps, SaveNote } from "../fixtures/notes/components/NoteEditor.ts"
-import { Notes } from "../fixtures/notes/services/Notes.ts"
 
 // In an app: `notes/components/NoteEditor.play.test.ts`. Write a Play for
 // what crosses a boundary: a child's real view, a Command's real body, a

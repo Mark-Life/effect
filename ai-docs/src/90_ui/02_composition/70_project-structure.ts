@@ -1,8 +1,8 @@
 /**
  * @title Organizing an Effect UI app
  *
- * Folder layout, `#domain` and `#queries` imports, and where Commands and
- * Layers live.
+ * Folder layout, `#domain`, `#services` and `#queries` imports, and where
+ * Commands and Layers live.
  */
 import { Effect, Layer } from "effect"
 import { FetchHttpClient } from "effect/http"
@@ -16,11 +16,11 @@ import { AppRoute } from "../fixtures/routes.ts"
 //   App.ts                      root component; imports the pages
 //   routes.ts                   AppRoute, apart from App.ts so pages can link
 //   domain/Note.ts              Schemas, errors, pure functions, Query.Tags
+//   services/Notes.ts           one service and its Layers per file
 //   queries/GetNote.ts          one Query per file (ListNotes, SearchNotes…)
 //   kit/Listbox.ts              headless or slotted parts no feature owns
 //   components/                 app components shared by several features
-//   notes/                      one folder per feature
-//     services/Notes.ts         a service and its Layers
+//   notes/                      one folder per feature, holding its components
 //     components/NoteEditor.ts  a component and the Commands it runs
 //   pages/                      one file per route, folders mirror the URL
 //     NotesIndex.ts             /
@@ -28,20 +28,28 @@ import { AppRoute } from "../fixtures/routes.ts"
 //     search/SearchPage.ts      /search
 //   server/NotesApi.ts          the JSON API the Notes service calls
 //
-// Dependency direction: `domain` imports only packages and other `domain`
-// files. `queries` import `domain` and services. Features import `domain`,
-// `queries` and `kit`. Pages import features, shared components and
-// queries, and nothing imports a page except `App.ts`. A second feature is a
-// sibling of `notes/`, with its types in `domain/`. `queries/` starts flat and
-// can grow feature subfolders.
+// Imports point one way:
 //
-// Outside `domain` and `queries`, import them through subpath imports
-// declared once in the app's package.json (as `ai-docs/package.json` does):
+//   domain ← services ← queries ← components, features ← pages
+//
+// `domain` imports only packages and other `domain` files. `services` import
+// `domain`, and `queries` import `domain` and `services`. Features import
+// `domain`, `services`, `queries` and `kit`. Pages import features, shared
+// components, services and queries, and nothing imports a page except
+// `App.ts`. A second feature is a sibling of `notes/`, with its types in
+// `domain/` and its services in `services/`; a feature folder never has its
+// own `services/`. `services/` and `queries/` start flat and can grow
+// feature subfolders.
+//
+// Outside `domain`, `services` and `queries`, import them through subpath
+// imports declared once in the app's package.json (as `ai-docs/package.json`
+// does):
 //
 //   "imports": {
 //     "#components/*": "./src/components/*.ts",
 //     "#domain/*": "./src/domain/*.ts",
-//     "#queries/*": "./src/queries/*.ts"
+//     "#queries/*": "./src/queries/*.ts",
+//     "#services/*": "./src/services/*.ts"
 //   }
 //
 // Node, TypeScript, Vite and Vitest all read `imports` with no other config,

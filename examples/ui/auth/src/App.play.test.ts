@@ -1,4 +1,5 @@
 import type { Session } from "#domain/Session"
+import { SessionStore } from "#services/SessionStore"
 import { assert, it } from "@effect/vitest"
 import { Effect, Layer, Option } from "effect"
 import { KeyValueStore } from "effect/persistence"
@@ -7,7 +8,6 @@ import { Router } from "effect/ui"
 import { HtmlLocator, HtmlPlay } from "effect/ui/html/testing"
 import { Locator, TestHost } from "effect/ui/testing"
 import { App, appProps } from "./App.ts"
-import { SessionStore } from "./auth/services/SessionStore.ts"
 import { AppRoute } from "./routes.ts"
 
 const alice: Session = {
