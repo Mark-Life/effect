@@ -322,7 +322,7 @@ describe("headless components", () => {
     assert.throws(() => Component.withProviders(host, [Owner]), /place Owner with onEmit/)
     const h = {} as View.HelperBase<never, unknown>
     // @ts-expect-error: exercise untyped placement
-    assert.throws(() => Owner(h, { view: () => "" }), /Owner requires onEmit/)
+    assert.throws(() => Owner(h, { view: () => h.text("") }), /Owner requires onEmit/)
   })
 
   it.effect("a child in the closure reads the props its author gives, though the headless component hasn't drawn them yet", () =>
