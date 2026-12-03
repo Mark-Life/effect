@@ -30,13 +30,25 @@ import { AppRoute } from "../fixtures/routes.ts"
 // is. There are no feature folders and no `shared/`. An `HttpApi` that a
 // service and the server both import is a Schema, so it goes in `domain/`.
 //
-// Every folder starts flat. One that gets long can grow subfolders, grouped
-// on its own terms: `components/nav/`, or `queries/orders/` for the queries
-// that read `Orders`. The names in one folder don't have to match the names
-// in another. A subfolder only sorts files of one kind, so it never sits
-// beside the kind folders (`nav/components/`) and never contains one
-// (`components/nav/services/`). `pages/` is the exception: its folders
-// mirror the URL.
+// Every folder starts flat. Make a subfolder only once a folder is hard to
+// scan, and only for a group of several files. A file that fits no group
+// stays at the folder's root. A subfolder only sorts files of one kind, so it
+// never sits beside the kind folders (`nav/components/`) and never contains
+// one (`components/nav/services/`).
+//
+// Each folder is grouped on its own terms, so the names in one don't have to
+// match the names in another:
+//
+//   domain/      the main type in the group: domain/orders/Order.ts, OrderLine.ts
+//   services/    the backend or API the services call: services/payments/
+//   queries/     the service the queries read: queries/orders/GetOrder.ts reads Orders
+//   components/  the part of the screen they draw, usually its main
+//                component: components/nav/Nav.ts
+//   pages/       the URL
+//
+// A name is lower-case and copies something the app already names: a type,
+// a service, an API, a component or a URL segment. It is never a team, a
+// workflow or a catch-all (`shared`, `common`, `misc`, `utils`).
 //
 // Imports point one way:
 //
