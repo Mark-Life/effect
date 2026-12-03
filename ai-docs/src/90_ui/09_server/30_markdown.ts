@@ -15,7 +15,7 @@ import { Html, Markdown } from "effect/ui/html"
 // the fields the plugin checked, or `undefined` when the file has none.
 import { ActivityLog } from "#components/ActivityLog"
 import { NoteActivity } from "#components/NoteActivity"
-import guide, { frontmatter } from "../fixtures/guides/getting-started.md"
+import guide, { frontmatter } from "./fixtures/getting-started.md"
 // The vocabulary and the plugin config: `fixtures/guides.ts` and
 // `fixtures/vite.config.ts`. To validate sections with different schemas,
 // pass an ordered list of `frontmatter` rules. `files` takes the same input

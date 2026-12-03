@@ -60,7 +60,7 @@ import { AppRoute } from "../fixtures/routes.ts"
 // Commands live in the file of the component that runs them; there is no
 // `commands/` folder. When two components need the same write, they share
 // the service method and each keeps its own Command. Queries get their own
-// folder because pages, components and the server all read them.
+// folder because components and pages both read them.
 //
 // A component provides the domain Layers it needs in its own file with
 // `Component.provide`: its Commands, its queries and the services they
