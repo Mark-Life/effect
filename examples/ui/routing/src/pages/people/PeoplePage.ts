@@ -1,5 +1,5 @@
 import type { Person } from "#domain/Person"
-import { SearchPeople } from "#queries/SearchPeople"
+import { SearchPeople } from "#people/SearchPeople"
 import { AppRoute } from "#routes"
 import { Schema } from "effect"
 import { AsyncResult } from "effect/reactivity"

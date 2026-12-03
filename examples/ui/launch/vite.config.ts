@@ -29,10 +29,10 @@ const sources: {
 } = {
   intro: [["src/components/Counter.ts", whole]],
   counter: [
-    ["src/components/counter/effect/Page.ts", whole],
-    ["src/components/counter/effect/Counter.ts", whole]
+    ["src/counter/effect/Page.ts", whole],
+    ["src/counter/effect/Counter.ts", whole]
   ],
-  query: [["src/components/posts/effect/Posts.ts", whole]],
+  query: [["src/posts/effect/Posts.ts", whole]],
   tests: [
     [
       "src/components/Counter.story.test.ts",
@@ -80,8 +80,8 @@ const sources: {
     ),
     before("it.effect(", "Imports and setup")
   ]],
-  provider: [["src/components/provider/CartProvider.ts", whole], [
-    "src/components/provider/Shop.ts",
+  provider: [["src/shop/CartProvider.ts", whole], [
+    "src/shop/Shop.ts",
     whole
   ]]
 }

@@ -3,24 +3,21 @@ import { Effect, Option, Schema, Stream } from "effect"
 import { Head, Subscription } from "effect/ui"
 import { Html, Markdown } from "effect/ui/html"
 import source, { frontmatter } from "./article.md"
+import { AgentPrompts } from "./components/AgentPrompts.ts"
 import { caption } from "./components/Classes.ts"
 import { Code } from "./components/Code.ts"
 import { Counter } from "./components/Counter.ts"
-import { Page } from "./components/counter/effect/Page.ts"
-import { Architecture } from "./components/diagram/Architecture.ts"
-import { Diagram } from "./components/diagram/Diagram.ts"
 import { Icon } from "./components/Icon.ts"
 import { LauncherPointer } from "./components/LauncherPointer.ts"
 import { Listing, previewOf } from "./components/Listing.ts"
-import { Nav } from "./components/nav/Nav.ts"
 import {
   AllResults,
   PerformanceChart
-} from "./components/performance/Chart.ts"
+} from "./components/PerformanceChart.ts"
 import { Permalink } from "./components/Permalink.ts"
-import { PlayTest } from "./components/playtest/PlayTest.ts"
-import { AgentPrompts } from "./components/prompt/AgentPrompts.ts"
-import { Kit } from "./components/showcase/Kit.ts"
+import { Page } from "./counter/effect/Page.ts"
+import { Architecture } from "./diagram/Architecture.ts"
+import { Diagram } from "./diagram/Diagram.ts"
 import {
   type Feature,
   fromItem,
@@ -30,6 +27,9 @@ import { byline, Frontmatter, Islands } from "./domain/Island.ts"
 import * as Prompt from "./domain/Prompt.ts"
 import { fromDocument, fromHeading } from "./domain/Section.ts"
 import { Snippets } from "./domain/Snippet.ts"
+import { Nav } from "./nav/Nav.ts"
+import { PlayTest } from "./playtest/PlayTest.ts"
+import { Showcase } from "./showcase/Showcase.ts"
 
 const article = Markdown.decodeDocument(source)
 
@@ -537,7 +537,7 @@ export const LaunchPage = Html.component({
                   }),
                 PerformanceChart: (h) => PerformanceChart(h),
                 AllResults: (h) => AllResults(h, {}),
-                Kit: (h) => Kit(h, {}),
+                Kit: (h) => Showcase(h, {}),
                 LauncherPointer: (h, _attributes, content) =>
                   LauncherPointer(h, content),
                 Footer: (h, _attributes, content) =>

@@ -6,9 +6,9 @@ import { document } from "virtual:effect/ui/document"
 import { App } from "./App.ts"
 import { bootstrapConfig, bootstrapSearch } from "./bootstrap.ts"
 import { normalizeLabel } from "./domain/Domain.ts"
+import { Domains } from "./domains/services/Domains.ts"
 import { AppRoute } from "./routes.ts"
 import { DomainsApiLive } from "./server/DomainsApiLive.ts"
-import { Domains } from "./services/Domains.ts"
 
 // Runs before the client entry loads, so typing during startup shows at once.
 const bootstrap = `<script>(${bootstrapSearch})(${JSON.stringify(bootstrapConfig)}, ${normalizeLabel})</script>`

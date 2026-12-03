@@ -3,8 +3,8 @@ import { Effect, Schema } from "effect"
 import { Command, UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Button, Tabs, Tooltip } from "effect/ui/kit"
-import { Icon } from "../Icon.ts"
-import * as TabStrip from "../TabStrip.ts"
+import { Icon } from "./Icon.ts"
+import * as TabStrip from "./TabStrip.ts"
 
 export const AgentPromptsMessage = UiSchema.TaggedEnum({
   SelectedPrompt: { label: Schema.String },

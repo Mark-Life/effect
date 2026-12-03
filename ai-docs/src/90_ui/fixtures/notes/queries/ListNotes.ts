@@ -1,7 +1,7 @@
 import { Note, NotesTag } from "#domain/Note"
-import { Notes } from "#services/Notes"
 import { Effect, Schema } from "effect"
 import { Query } from "effect/ui"
+import { Notes } from "../services/Notes.ts"
 
 // Omit `args` for no arguments and `error` when infallible.
 export class ListNotes extends Query.Service<ListNotes>()(

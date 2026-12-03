@@ -24,8 +24,8 @@ import {
   topRange
 } from "./domain/Listing.ts"
 import { failedSearchMessage, invalidQueryMessage, searchState } from "./domain/search.ts"
+import { SearchDomains } from "./domains/queries/SearchDomains.ts"
 import { NotFoundPage } from "./pages/NotFoundPage.ts"
-import { SearchDomains } from "./queries/SearchDomains.ts"
 import { AppRoute, labelOfRoute, queryOf } from "./routes.ts"
 
 const PREVIEW_RESULT_COUNT = 36

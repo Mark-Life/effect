@@ -14,7 +14,7 @@ import { Schema } from "effect"
 import { UiSchema } from "effect/ui"
 import { Html } from "effect/ui/html"
 import { Collapsible } from "effect/ui/kit"
-import { caption, srOnly } from "../Classes.ts"
+import { caption, srOnly } from "./Classes.ts"
 
 const spoken = {
   ms: "milliseconds",
