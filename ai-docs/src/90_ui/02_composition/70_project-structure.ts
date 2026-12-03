@@ -19,7 +19,7 @@ import { AppRoute } from "../fixtures/routes.ts"
 //   queries/GetNote.ts          one Query per file (ListNotes, SearchNotes…)
 //   kit/Listbox.ts              headless or slotted parts no feature owns
 //   components/                 app components shared by several features
-//   notes/                      one folder per feature, holding its components
+//   notes/                      components used only by this feature
 //     components/NoteEditor.ts  a component and the Commands it runs
 //   pages/                      one file per route, folders mirror the URL
 //     NotesIndex.ts             /
@@ -32,15 +32,15 @@ import { AppRoute } from "../fixtures/routes.ts"
 //   domain ← services ← queries ← components, features ← pages
 //
 // Within that chain, each folder imports only the folders to its left.
-// `kit` sits outside it, so components, features and pages can all import
-// it. Nothing imports a page except `App.ts`. A second feature is a sibling
-// of `notes/`, with its types in `domain/` and its services in `services/`;
-// a feature folder never has its own `services/`. `services/` and
-// `queries/` start flat and can grow feature subfolders.
+// Components, features and pages can also import `kit`, which sits outside
+// the chain. Only `App.ts` imports pages.
+//
+// Keep feature folders beside `notes/`, types in `domain/` and services in
+// the top-level `services/`. Never put `services/` inside a feature folder.
+// `services/` and `queries/` start flat and can grow feature subfolders.
 //
 // From other folders, import `domain`, `services` and `queries` through
-// subpath imports declared once in the app's package.json (as
-// `ai-docs/package.json` does):
+// subpath imports in the app's package.json:
 //
 //   "imports": {
 //     "#components/*": "./src/components/*.ts",
